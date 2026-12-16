@@ -4,3 +4,7 @@ joblib
 seaborn
 sklearn
 matplotlib
+fastapi
+uvicorn
+jinja2
+python-multipart

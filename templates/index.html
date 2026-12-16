@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iris Flower Classification</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>🌸 Iris AI</h2>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#predictionForm">Predict</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#species">Species</a>
+    </div>
+</nav>
+
+<header id="home">
+    <h1>🌸 Iris Flower Classification</h1>
+    <p>Machine Learning Based Flower Prediction System</p>
+</header>
+
+<main class="container">
+
+<section class="card">
+    <h2>Predict Your Iris Flower</h2>
+    <p>Enter the flower measurements to identify its species.</p>
+
+    <form id="predictionForm">
+        <label>Sepal Length (cm)</label>
+        <input type="number" id="sepal_length" step="0.1" min="0.1" placeholder="Example: 5.1" required>
+
+        <label>Sepal Width (cm)</label>
+        <input type="number" id="sepal_width" step="0.1" min="0.1" placeholder="Example: 3.5" required>
+
+        <label>Petal Length (cm)</label>
+        <input type="number" id="petal_length" step="0.1" min="0.1" placeholder="Example: 1.4" required>
+
+        <label>Petal Width (cm)</label>
+        <input type="number" id="petal_width" step="0.1" min="0.1" placeholder="Example: 0.2" required>
+
+        <button type="submit">Predict Flower Species</button>
+        <button type="reset" class="reset">Clear Measurements</button>
+    </form>
+
+    <div id="result" class="result"></div>
+</section>
+
+<section class="info" id="how-it-works">
+    <h2>How It Works</h2>
+    <div class="steps">
+        <div>📏<h3>Step 1</h3><p>Enter flower measurements.</p></div>
+        <div>🤖<h3>Step 2</h3><p>Machine Learning analyses the data.</p></div>
+        <div>🌸<h3>Step 3</h3><p>Get the predicted flower species.</p></div>
+    </div>
+</section>
+
+<section class="info" id="species">
+    <h2>Explore Iris Flower Species</h2>
+    <div class="steps">
+        <div><span>🌼</span><h3>Iris Setosa</h3><p>One of the three Iris species.</p></div>
+        <div><span>🌷</span><h3>Iris Versicolor</h3><p>Another beautiful Iris species.</p></div>
+        <div><span>🌺</span><h3>Iris Virginica</h3><p>The third species in the dataset.</p></div>
+    </div>
+</section>
+
+<section class="info about">
+    <h2>About This Project</h2>
+    <p>This project uses Machine Learning algorithms to classify Iris flowers based on sepal length, sepal width, petal length and petal width.</p>
+    <p>Algorithms: Logistic Regression, KNN, Decision Tree, Random Forest and SVM.</p>
+    <p>Technologies: Python, Pandas, NumPy, Scikit-learn, HTML and CSS.</p>
+</section>
+
+</main>
+
+<footer>
+    <h3>🌸 Iris Flower Classification</h3>
+    <p>Intelligent Flower Prediction using Machine Learning</p>
+    <a href="https://github.com/keerthi77347/-Iris-Flower-Classification" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+    <p>© 2026 Iris Flower Classification</p>
+</footer>
+
+<script>
+const form = document.getElementById("predictionForm");
+const result = document.getElementById("result");
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const measurements = {
+        sepal_length: Number(document.getElementById("sepal_length").value),
+        sepal_width: Number(document.getElementById("sepal_width").value),
+        petal_length: Number(document.getElementById("petal_length").value),
+        petal_width: Number(document.getElementById("petal_width").value)
+    };
+
+    result.textContent = "Predicting...";
+
+    try {
+        const response = await fetch("/predict", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(measurements)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Prediction failed");
+        }
+
+        result.textContent = "🌸 Predicted Species: " +
+            (data.prediction || data.species);
+
+    } catch(error) {
+        result.textContent = "Error: " + error.message;
+    }
+});
+
+form.addEventListener("reset", function() {
+    result.textContent = "";
+});
+</script>
+
+</body>
+</html>
+<!-- Paste the Try Sample Prediction section here -->
+
+<script>
+function fillSample() {
+    document.getElementById("sepal_length").value = 5.1;
+    document.getElementById("sepal_width").value = 3.5;
+    document.getElementById("petal_length").value = 1.4;
+    document.getElementById("petal_width").value = 0.2;
+
+    document.getElementById("predictionForm").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+</script>
+
+</body>
+</html>
